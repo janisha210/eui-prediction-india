@@ -1,0 +1,10 @@
+{
+  "rmse": 8.88586357008688,
+  "mae": 4.771908167644492,
+  "r2": 0.9573746207402695,
+  "mape": 8.484222700277986,
+  "train_samples": 1050,
+  "validation_samples": 225,
+  "test_samples": 225,
+  "best_iteration": 407
+}

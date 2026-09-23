@@ -1,0 +1,15 @@
+feature_name,importance_score
+building_area_m2,67.15471026067742
+occupants_per_area,14.5686191057554
+insulation_score,4.0443033488742675
+appliance_count,3.1933097996293007
+building_age,1.9218278626355574
+occupants,1.919249429838997
+solar_installed,1.6644129955802063
+building_type,1.4741941468010542
+annual_rainfall_mm,1.0358834876677616
+climate_load,0.8892890089058246
+heating_degree_days,0.802191175131084
+cooling_degree_days,0.6252915046754886
+avg_temp_c,0.5066917826005335
+climate_zone,0.2000260912270965

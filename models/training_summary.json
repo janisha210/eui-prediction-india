@@ -1,0 +1,28 @@
+[
+  {
+    "model_name": "Apartment (XGBoost)",
+    "best_params": {
+      "colsample_bytree": 0.8832290311184181,
+      "learning_rate": 0.01596950334578271,
+      "max_depth": 3,
+      "min_child_weight": 8,
+      "n_estimators": 591,
+      "subsample": 0.9754210836063001
+    },
+    "test_r2": 0.6028533029697327,
+    "entire_r2": 0.7220828979371483
+  },
+  {
+    "model_name": "Independent/Row House (XGBoost)",
+    "best_params": {
+      "colsample_bytree": 0.7988994023569542,
+      "learning_rate": 0.09725470984686319,
+      "max_depth": 2,
+      "min_child_weight": 8,
+      "n_estimators": 180,
+      "subsample": 0.706712405710114
+    },
+    "test_r2": 0.6386688512960655,
+    "entire_r2": 0.6628456092037203
+  }
+]
