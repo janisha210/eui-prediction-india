@@ -20,11 +20,6 @@ except ImportError:  # pragma: no cover - paper models are loaded only when depl
     XGBRegressor = Any  # type: ignore[assignment,misc]
 
 try:
-    from xgboost import XGBRegressor
-except ImportError:  # pragma: no cover - paper models are loaded only when deployed
-    XGBRegressor = Any  # type: ignore[assignment,misc]
-
-try:
     from fastapi import FastAPI, HTTPException
     from pydantic import BaseModel, Field
 except ImportError:  # pragma: no cover - FastAPI is optional
@@ -39,8 +34,6 @@ DATA_DIR = BASE_DIR / "data"
 MODELS_DIR = BASE_DIR / "models"
 OUTPUTS_DIR = BASE_DIR / "outputs"
 DATA_FILE = DATA_DIR / "sample_energy_data.csv"
-APARTMENT_MODEL_FILE = MODELS_DIR / "apartment_xgboost_model.json"
-ROW_HOUSE_MODEL_FILE = MODELS_DIR / "independent_row_house_xgboost_model.json"
 APARTMENT_MODEL_FILE = MODELS_DIR / "apartment_xgboost_model.json"
 ROW_HOUSE_MODEL_FILE = MODELS_DIR / "independent_row_house_xgboost_model.json"
 METRICS_FILE = OUTPUTS_DIR / "metrics.json"

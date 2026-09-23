@@ -1,15 +1,13 @@
-# Urban Energy Use Analysis
+# EUI Calculation
 
-Urban Energy Use Analysis is a Python application that estimates household Energy Use Intensity (EUI) with building-type-specific XGBoost models trained on a physics-informed synthetic baseline. It evaluates predictions, saves model artifacts, and exposes an optional FastAPI endpoint for inference.
+EUI Calculation is a Streamlit web app for Energy Use Intensity (EUI) prediction in Indian urban residential buildings. It uses separate XGBoost models for Apartments and Independent/Row Houses with the exact filtered feature sets from the HDCMF research workflow.
 
 ## Project Overview
 
-The app predicts EUI using building, climate, and appliance features. It also engineers derived signals such as occupants per area, climate load, and energy per occupant to improve predictive performance.
-
-EUI formula:
+The app branches dynamically on Building Type. Floor Area is collected separately and is never passed to either model; it is used only to calculate estimated annual consumption.
 
 ```text
-EUI = Annual Energy Consumption (kWh) / Building Area (m²)
+Estimated Annual Consumption (kWh) = Predicted EUI (kWh/m²/year) × Floor Area (m²)
 ```
 
 ## Folder Structure
@@ -42,9 +40,7 @@ urban-energy-analysis/
 - Pandas
 - NumPy
 - Scikit-Learn
-- Joblib
 - FastAPI, Uvicorn, and Pydantic for the optional API
-- Matplotlib for optional visualization
 - Streamlit for the interactive UI
 
 ## Installation
@@ -68,7 +64,21 @@ pip install -r requirements.txt
 
 If you use the Python extension, select the `.venv` interpreter from the VS Code status bar.
 
-## Data Schema
+## Model Feature Sets
+
+`Floor Area (m²)` is a display-only conversion input and is excluded from model inference.
+
+### Apartment
+
+`AC_Count`, `CDD`, `Building_Age_Yrs`, `ENS_Compliant`, `TV_Usage_Hrs_Day`
+
+### Independent/Row House
+
+`AC_Count`, `Building_Age_Yrs`, `Geyser_Count`, `Household_Size`, `Uses_Biomass`, `TV_Usage_Hrs_Day`, `Has_High_Ceiling`, `Has_Solar_WH`, `CDD`, `ENS_Compliant`, `Uses_LPG_Cooking`
+
+<!-- Legacy training-data schema retained below for reproducibility documentation. -->
+
+## Legacy Training Data Schema
 
 The application uses the following dataset columns:
 
@@ -124,21 +134,16 @@ The module exposes a reusable function:
 ```python
 from urban_energy_app import predict_eui
 
-prediction = predict_eui({
-    "building_area_m2": 150,
-    "occupants": 4,
-    "building_age": 10,
-    "avg_temp_c": 25,
-    "annual_rainfall_mm": 900,
-    "heating_degree_days": 400,
-    "cooling_degree_days": 1800,
-    "insulation_score": 8,
-    "appliance_count": 14,
-    "solar_installed": "Yes",
-    "building_type": "Detached",
-    "climate_zone": "Hot",
-    "annual_energy_kwh": 9000,
-})
+prediction = predict_eui(
+  {
+    "AC_Count": 1,
+    "CDD": 1800,
+    "Building_Age_Yrs": 10,
+    "ENS_Compliant": False,
+    "TV_Usage_Hrs_Day": 3,
+  },
+  "Apartment",
+)
 
 print(prediction)
 ```
@@ -163,19 +168,14 @@ Request body example:
 
 ```json
 {
-  "building_area_m2": 150,
-  "occupants": 4,
-  "building_age": 10,
-  "avg_temp_c": 25,
-  "annual_rainfall_mm": 900,
-  "heating_degree_days": 400,
-  "cooling_degree_days": 1800,
-  "insulation_score": 8,
-  "appliance_count": 14,
-  "solar_installed": "Yes",
-  "building_type": "Detached",
-  "climate_zone": "Hot",
-  "annual_energy_kwh": 9000
+  "building_type": "Apartment",
+  "features": {
+    "AC_Count": 1,
+    "CDD": 1800,
+    "Building_Age_Yrs": 10,
+    "ENS_Compliant": false,
+    "TV_Usage_Hrs_Day": 3
+  }
 }
 ```
 
@@ -201,26 +201,13 @@ The UI is organized as a local three-page app:
 2. EUI + Rating
 3. Factors + Improvements
 
-The UI includes:
-
-- Building Area
-- Occupants
-- Building Age
-- Climate Zone
-- Building Type
-- Average Temperature
-- Rainfall
-- Heating Degree Days
-- Cooling Degree Days
-- Insulation Score
-- Appliance Count
-- Solar Installed
+The UI includes a separate Floor Area field, followed by the exact filtered feature set for the selected building type.
 
 The dashboard outputs:
 
 - Predicted EUI
 - Efficiency Rating
-- Top Influencing Factors
+- Estimated Annual Consumption
 - Suggested Improvements
 
 This tool implements the HDCMF (Harmonized Data Crosswalk and Modeling Framework) pipeline described in the accompanying research paper. Because formal access to India's constituent microdata sources (HCES, Census, IRES, IMD) was still being finalized at the time of writing, the underlying XGBoost models were trained on a physics-informed synthetic baseline — data generated to match published national and BEE climate-zone summary statistics, with EUI values constructed from established building-physics relationships (cooling load scaling with AC ownership and cooling degree days; age- and envelope-driven heating/cooling penalties). The pipeline is designed to be re-run without structural changes once live microdata becomes available. Predictions here should be read as a demonstration of a validated methodology, not as empirically grounded estimates for any individual building.
@@ -228,6 +215,15 @@ This tool implements the HDCMF (Harmonized Data Crosswalk and Modeling Framework
 The app stores the latest analysis in session state so you can enter the inputs once and move through the pages without retyping.
 
 The landing file is [streamlit_ui.py](streamlit_ui.py), and the three app pages live in the [pages](pages) folder.
+
+## Deploy To Streamlit Community Cloud
+
+1. Push this project to a GitHub repository, for example `janisha210/eui-calculation`.
+2. Open [share.streamlit.io](https://share.streamlit.io) and choose **New app**.
+3. Select the repository, branch, and `streamlit_ui.py` as the main file.
+4. Deploy. The included `.streamlit/config.toml` enables headless hosting and disables usage-statistics collection.
+
+The trained JSON models in `models/` must be committed to the repository so predictions work after deployment.
 
 ## Sample Outputs
 
