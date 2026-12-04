@@ -2,6 +2,8 @@
 
 EUI Calculation is a Streamlit web app for Energy Use Intensity (EUI) prediction in Indian urban residential buildings. It uses separate XGBoost models for Apartments and Independent/Row Houses with the exact filtered feature sets from the HDCMF research workflow.
 
+**Live App:** [https://eui-prediction-india-ibneayfbsykcfxiedcyzk7.streamlit.app/](https://eui-prediction-india-ibneayfbsykcfxiedcyzk7.streamlit.app/)
+
 ## Project Overview
 
 The app branches dynamically on Building Type. Floor Area is collected separately and is never passed to either model; it is used only to calculate estimated annual consumption.
@@ -217,6 +219,8 @@ The app stores the latest analysis in session state so you can enter the inputs 
 The landing file is [streamlit_ui.py](streamlit_ui.py), and the three app pages live in the [pages](pages) folder.
 
 ## Deploy To Streamlit Community Cloud
+
+**Live deployment:** [https://eui-prediction-india-ibneayfbsykcfxiedcyzk7.streamlit.app/](https://eui-prediction-india-ibneayfbsykcfxiedcyzk7.streamlit.app/)
 
 1. Push this project to a GitHub repository, for example `janisha210/eui-calculation`.
 2. Open [share.streamlit.io](https://share.streamlit.io) and choose **New app**.
