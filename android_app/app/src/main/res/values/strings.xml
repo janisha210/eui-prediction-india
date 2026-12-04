@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EUI Prediction India</string>
+    <string name="research_subtitle">Urban Residential Energy Intensity Research</string>
+    <string name="loading_message">Connecting to EUI Prediction India...</string>
+    <string name="loading_hint">Initial load may take a few seconds while the Streamlit server wakes up.</string>
+    <string name="error_title_offline">No Internet Connection</string>
+    <string name="error_message_offline">An active internet connection is required to run EUI Prediction India.</string>
+    <string name="error_title_connection">Unable to Reach Server</string>
+    <string name="error_message_connection">Could not load the EUI Prediction India application. Please check your connection and try again.</string>
+    <string name="retry_button">Retry</string>
+</resources>
